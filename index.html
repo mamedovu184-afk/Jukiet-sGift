@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для тебя ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    max-width:500px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+#sticker{
+    width:200px;
+    margin:15px 0;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#ff5e8a;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#content{
+    margin-top:20px;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Привет ❤️</h1>
+
+    <img id="sticker" src="assets/sticker1.gif" alt="Стикер">
+
+    <p>У меня есть небольшой сюрприз для тебя</p>
+
+    <button onclick="nextMessage()">Нажми сюда ✨</button>
+
+    <div id="content"></div>
+
+</div>
+
+<script>
+const messages = [
+"🌸 Желаю тебе много счастья и улыбок.",
+"⭐ Пусть у тебя всё получается так, как ты хочешь.",
+"🌷 Оставайся такой же доброй, искренней и замечательной.",
+"💖 Спасибо, что ты есть.",
+"❤️ Ты очень важный для меня человек."
+];
+
+let i = 0;
+
+function nextMessage(){
+
+    if(i === 0){
+        document.getElementById("sticker").src = "assets/sticker2.gif";
+    }
+    if(i < messages.length){
+        document.getElementById("content").innerHTML = messages[i];
+        i++;
+    }else{
+        document.getElementById("content").innerHTML =
+        "<h2>✨ Сюрприз окончен ✨</h2><p>Хорошего тебе дня ❤️</p>";
+
+        document.getElementById("sticker").src = "assets/sticker3.gif";
+    }
+}
+</script>
+
+</body>
+</html>
